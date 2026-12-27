@@ -1,0 +1,391 @@
+{
+  "entities": {
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Independent tenant restaurant profile and public storefront metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 80 },
+        "currency": { "type": "string", "enum": ["NGN"] },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "coverImageUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "pending", "active", "suspended", "deactivated"] },
+        "ownerId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "planId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "isDemo": { "type": "boolean" },
+        "deliveryEnabled": { "type": "boolean" },
+        "pickupEnabled": { "type": "boolean" },
+        "prepTimeMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "address", "phone", "currency", "primaryColor", "status", "ownerId", "planId", "createdAt", "updatedAt"]
+    },
+    "RestaurantSettings": {
+      "title": "RestaurantSettings",
+      "description": "Tenant-scoped operational, payment, delivery, and notification configuration.",
+      "type": "object",
+      "properties": {
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "flutterwaveEnabled": { "type": "boolean" },
+        "flutterwavePublicKey": { "type": "string", "maxLength": 160 },
+        "cashOnDeliveryEnabled": { "type": "boolean" },
+        "cashOnPickupEnabled": { "type": "boolean" },
+        "emailNotificationsEnabled": { "type": "boolean" },
+        "pushNotificationsEnabled": { "type": "boolean" },
+        "openingHoursNote": { "type": "string", "maxLength": 240 },
+        "pickupInstructions": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["restaurantId", "visibility", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Menu category scoped to a single restaurant tenant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "sortOrder": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "name", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Menu item stored in integer minor units (kobo).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "priceKobo": { "type": "integer" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isAvailable": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isArchived": { "type": "boolean" },
+        "isSamplePrice": { "type": "boolean" },
+        "prepTimeMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "categoryId", "name", "priceKobo", "isAvailable", "isArchived", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Tenant-scoped customer order with kobo amounts and explicit status transitions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "trackingToken": { "type": "string", "minLength": 16, "maxLength": 96 },
+        "orderNumber": { "type": "string", "maxLength": 32 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 32 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "fulfillmentType": { "type": "string", "enum": ["pickup", "delivery"] },
+        "deliveryAddress": { "type": "string", "maxLength": 400 },
+        "deliveryZoneId": { "type": "string", "maxLength": 64 },
+        "instructions": { "type": "string", "maxLength": 500 },
+        "subtotalKobo": { "type": "integer" },
+        "deliveryFeeKobo": { "type": "integer" },
+        "discountKobo": { "type": "integer" },
+        "totalKobo": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["NGN"] },
+        "paymentMethod": { "type": "string", "enum": ["online_flutterwave", "cash_on_delivery", "cash_on_pickup"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "collected"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "preparing", "ready_for_pickup", "out_for_delivery", "completed", "cancelled", "rejected"] },
+        "rejectionReason": { "type": "string", "maxLength": 300 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "trackingToken", "orderNumber", "customerName", "customerPhone", "fulfillmentType", "subtotalKobo", "deliveryFeeKobo", "discountKobo", "totalKobo", "currency", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "CustomerRecord": {
+      "title": "CustomerRecord",
+      "description": "Restaurant-scoped customer record (PII protected).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "savedAddress": { "type": "string", "maxLength": 400 },
+        "orderCount": { "type": "integer" },
+        "totalSpentKobo": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "fullName", "phone", "orderCount", "totalSpentKobo", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Restaurant staff membership document keyed by Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["owner", "manager", "order_manager", "menu_manager"] },
+        "status": { "type": "string", "enum": ["active", "invited", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "restaurantId", "fullName", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Tenant-scoped discount code or promotional offer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 120 },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed_kobo"] },
+        "discountValue": { "type": "integer" },
+        "minOrderKobo": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "code", "title", "discountType", "discountValue", "minOrderKobo", "isActive", "createdAt", "updatedAt"]
+    },
+    "DeliveryZone": {
+      "title": "DeliveryZone",
+      "description": "Configured delivery zone with fee, minimum order, and free threshold in kobo.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "feeKobo": { "type": "integer" },
+        "minOrderKobo": { "type": "integer" },
+        "freeThresholdKobo": { "type": "integer" },
+        "etaMinutes": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "name", "feeKobo", "minOrderKobo", "etaMinutes", "isActive", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review for a restaurant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "customerId", "customerName", "rating", "comment", "isPublished", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-sensitive user profile record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "PII isolated user contact and saved address details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "defaultAddress": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "PlatformAdministrator": {
+      "title": "PlatformAdministrator",
+      "description": "Trusted CoreStack Digital platform administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "createdAt"]
+    },
+    "Plan": {
+      "title": "Plan",
+      "description": "Configurable CoreStack subscription plan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "monthlyPriceKobo": { "type": "integer" },
+        "annualPriceKobo": { "type": "integer" },
+        "maxStaff": { "type": "integer" },
+        "customDomainEnabled": { "type": "boolean" },
+        "promotionsEnabled": { "type": "boolean" },
+        "analyticsLevel": { "type": "string", "enum": ["basic", "standard", "advanced"] },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "monthlyPriceKobo", "annualPriceKobo", "maxStaff", "customDomainEnabled", "promotionsEnabled", "analyticsLevel", "isActive", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Tenant subscription record managed by CoreStack Digital.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "planId": { "type": "string", "maxLength": 64 },
+        "billingCycle": { "type": "string", "enum": ["monthly", "annual"] },
+        "status": { "type": "string", "enum": ["trial", "active", "past_due", "cancelled"] },
+        "priceKobo": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["NGN"] },
+        "renewalMode": { "type": "string", "enum": ["manual_invoice", "not_configured"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "planId", "billingCycle", "status", "priceKobo", "currency", "renewalMode", "updatedAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Authoritative payment transaction record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "orderId": { "type": "string", "maxLength": 80 },
+        "txRef": { "type": "string", "maxLength": 120 },
+        "amountKobo": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["NGN"] },
+        "method": { "type": "string", "enum": ["online_flutterwave", "cash_on_delivery", "cash_on_pickup"] },
+        "status": { "type": "string", "enum": ["pending", "verified", "failed", "collected"] },
+        "collectedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "orderId", "txRef", "amountKobo", "currency", "method", "status", "createdAt", "updatedAt"]
+    },
+    "DomainMapping": {
+      "title": "DomainMapping",
+      "description": "Hostname to restaurant tenant mapping.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "hostname": { "type": "string", "maxLength": 180 },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["subdomain", "custom"] },
+        "status": { "type": "string", "enum": ["pending_verification", "verified", "active", "failed"] },
+        "isPrimary": { "type": "boolean" },
+        "verificationToken": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "hostname", "restaurantId", "type", "status", "isPrimary", "verificationToken", "updatedAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Global platform configuration controlled by CoreStack admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "platformName": { "type": "string", "maxLength": 100 },
+        "companyName": { "type": "string", "maxLength": 100 },
+        "defaultCurrency": { "type": "string", "enum": ["NGN"] },
+        "baseDomain": { "type": "string", "maxLength": 120 },
+        "supportEmail": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "platformName", "companyName", "defaultCurrency", "baseDomain", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit trail entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Platform support ticket raised by restaurant staff.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "restaurantId": { "type": "string", "maxLength": 64 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurantId", "createdByUid", "subject", "message", "status", "priority", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/restaurants/{restaurantId}": { "schema": { "$ref": "#/entities/Restaurant" }, "description": "Tenant root document." },
+    "/restaurants/{restaurantId}/settings/{settingId}": { "schema": { "$ref": "#/entities/RestaurantSettings" }, "description": "Public/private tenant settings." },
+    "/restaurants/{restaurantId}/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Tenant menu categories." },
+    "/restaurants/{restaurantId}/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Tenant menu products." },
+    "/restaurants/{restaurantId}/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Tenant orders." },
+    "/restaurants/{restaurantId}/customers/{customerId}": { "schema": { "$ref": "#/entities/CustomerRecord" }, "description": "Tenant PII-isolated customer records." },
+    "/restaurants/{restaurantId}/staff/{staffId}": { "schema": { "$ref": "#/entities/StaffMember" }, "description": "Tenant staff role membership keyed by UID." },
+    "/restaurants/{restaurantId}/promotions/{promotionId}": { "schema": { "$ref": "#/entities/Promotion" }, "description": "Tenant discount promotions." },
+    "/restaurants/{restaurantId}/deliveryZones/{zoneId}": { "schema": { "$ref": "#/entities/DeliveryZone" }, "description": "Tenant delivery zones." },
+    "/restaurants/{restaurantId}/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Tenant customer reviews." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Non-sensitive user profile." },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "#/entities/UserPrivate" }, "description": "Private user PII." },
+    "/platformAdministrators/{userId}": { "schema": { "$ref": "#/entities/PlatformAdministrator" }, "description": "CoreStack Digital platform admins." },
+    "/plans/{planId}": { "schema": { "$ref": "#/entities/Plan" }, "description": "SaaS subscription plans." },
+    "/subscriptions/{subscriptionId}": { "schema": { "$ref": "#/entities/Subscription" }, "description": "Tenant subscriptions." },
+    "/paymentTransactions/{transactionId}": { "schema": { "$ref": "#/entities/PaymentTransaction" }, "description": "Authoritative payment ledger." },
+    "/domainMappings/{domainId}": { "schema": { "$ref": "#/entities/DomainMapping" }, "description": "Hostname to tenant mappings." },
+    "/platformSettings/{settingId}": { "schema": { "$ref": "#/entities/PlatformSetting" }, "description": "Global CoreStack settings." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit log." },
+    "/supportTickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Restaurant support tickets." }
+  }
+}

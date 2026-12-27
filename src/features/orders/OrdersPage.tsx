@@ -314,10 +314,16 @@ export function OrdersPage() {
         </div>
       )}
 
-      {tab === 'active' && activeOrders.length === 0 && (
+      {((tab === 'active' && activeOrders.length === 0) || (tab === 'all' && orders.length === 0)) && (
         <div className="mt-6 rounded-3xl border border-dashed border-slate-300 p-10 text-center">
-          <p className="font-display text-base font-bold text-slate-900">No active orders right now</p>
-          <p className="mt-1 text-sm text-slate-500">Ready for freshly cooked Jollof Rice or Pepper Soup?</p>
+          <p className="font-display text-base font-bold text-slate-900">
+            {orders.length === 0 ? 'No orders yet' : 'No active orders right now'}
+          </p>
+          <p className="mt-1 text-sm text-slate-500">
+            {orders.length === 0
+              ? 'Place an order from our menu and it will show up right here.'
+              : 'Ready for freshly cooked Jollof Rice or Pepper Soup?'}
+          </p>
           <Link
             to="/menu"
             className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#b9090b] text-white text-sm font-bold hover:bg-[#990707]"
@@ -419,7 +425,7 @@ export function OrdersPage() {
               type="text"
               value={tokenInput}
               onChange={(e) => setTokenInput(e.target.value)}
-              placeholder="e.g. trk_ptaste_1042_live"
+              placeholder="Enter your tracking token"
               className="w-full pl-9 pr-3 py-2.5 rounded-full bg-white border border-slate-300 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#b9090b]/25"
             />
           </div>

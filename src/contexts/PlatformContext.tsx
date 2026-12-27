@@ -28,7 +28,7 @@ import { canTransitionOrderStatus, generateTrackingToken } from '../utils/commer
 import { resolveTenantByHostname } from '../utils/tenant';
 import { useAuth } from './AuthContext';
 
-const STORAGE_KEY = 'ptaste_restaurant_v2';
+const STORAGE_KEY = 'ptaste_restaurant_v3';
 const PREFS_KEY = 'ptaste_customer_prefs_v1';
 
 export interface SavedAddress {

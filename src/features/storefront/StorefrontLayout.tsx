@@ -249,22 +249,8 @@ export function StorefrontLayout({ onReplaySplash }: { onReplaySplash?: () => vo
               </div>
               <div className="flex flex-col">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                  Management & Actions
+                  Quick Actions
                 </p>
-                <Link
-                  to="/dashboard"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2 text-sm font-semibold text-slate-700 hover:text-[#b9090b] border-b border-slate-100"
-                >
-                  Restaurant Dashboard
-                </Link>
-                <Link
-                  to="/admin"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2 text-sm font-semibold text-slate-700 hover:text-[#b9090b] border-b border-slate-100"
-                >
-                  CoreStack Admin
-                </Link>
                 {onReplaySplash && (
                   <button
                     type="button"
@@ -322,12 +308,11 @@ export function StorefrontLayout({ onReplaySplash }: { onReplaySplash?: () => vo
           </div>
 
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Management</h3>
+            <h3 className="text-sm font-bold text-slate-900">Customer Care</h3>
             <ul className="mt-3 space-y-2 text-sm text-slate-600">
-              <li><Link to="/dashboard" className="hover:text-[#b9090b]">Restaurant Dashboard</Link></li>
-              <li><Link to="/admin" className="hover:text-[#b9090b]">CoreStack Admin</Link></li>
               <li><Link to="/about" className="hover:text-[#b9090b]">About P-Taste</Link></li>
               <li><Link to="/track" className="hover:text-[#b9090b]">Track by Token</Link></li>
+              <li><Link to="/contact" className="hover:text-[#b9090b]">Help & Support</Link></li>
             </ul>
           </div>
         </div>

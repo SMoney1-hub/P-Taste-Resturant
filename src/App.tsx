@@ -90,12 +90,14 @@ export default function App() {
                     <Route path="/menu/:productId" element={<FoodDetailPage />} />
                     <Route path="/orders" element={<OrdersPage />} />
                     <Route path="/checkout" element={<CheckoutPage />} />
-                    <Route path="/order-confirmation/:trackingToken" element={<OrderConfirmationPage />} />
                     <Route path="/track" element={<OrderTrackingPage />} />
                     <Route path="/account" element={<AccountPage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                   </Route>
+
+                  {/* Standalone Order Success Screen */}
+                  <Route path="/order-confirmation/:trackingToken" element={<OrderConfirmationPage />} />
 
                   {/* Restaurant Management Dashboard */}
                   <Route path="/dashboard" element={<DashboardLayout />}>

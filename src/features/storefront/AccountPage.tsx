@@ -12,6 +12,7 @@ import {
   MapPin,
   Pencil,
   Plus,
+  ShieldCheck,
   ShoppingBag,
   Star,
   Trash2,
@@ -153,6 +154,12 @@ export function AccountPage() {
       title: 'Restaurant Dashboard',
       subtitle: 'Manage orders, menu & settings',
       onClick: () => navigate('/dashboard'),
+    },
+    {
+      icon: ShieldCheck,
+      title: 'CoreStack Admin',
+      subtitle: 'Platform admin & settings',
+      onClick: () => navigate('/admin'),
     },
     {
       icon: LogOut,

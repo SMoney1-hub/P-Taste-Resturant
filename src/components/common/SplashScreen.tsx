@@ -16,26 +16,19 @@ export function SplashScreen({ onFinish }: SplashScreenProps) {
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const exitTimer = window.setTimeout(() => setExiting(true), 2200);
-    const doneTimer = window.setTimeout(onFinish, 2650);
+    const exitTimer = window.setTimeout(() => setExiting(true), 3400);
+    const doneTimer = window.setTimeout(onFinish, 3900);
     return () => {
       window.clearTimeout(exitTimer);
       window.clearTimeout(doneTimer);
     };
   }, [onFinish]);
 
-  const dismiss = () => {
-    if (exiting) return;
-    setExiting(true);
-    window.setTimeout(onFinish, 320);
-  };
-
   return (
     <div
       role="status"
       aria-label="Loading P-Taste Restaurant"
-      onClick={dismiss}
-      className={`fixed inset-0 z-50 overflow-hidden cursor-pointer select-none transition-opacity duration-500 ${
+      className={`fixed inset-0 z-50 overflow-hidden select-none transition-opacity duration-500 ${
         exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       style={{
@@ -211,18 +204,6 @@ export function SplashScreen({ onFinish }: SplashScreenProps) {
           </p>
         </div>
       </div>
-
-      {/* Subtle tap-to-enter skip button */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          dismiss();
-        }}
-        className="absolute top-5 right-5 z-20 px-3.5 py-1.5 rounded-full bg-black/25 hover:bg-black/40 text-white text-xs font-medium backdrop-blur-sm transition-colors"
-      >
-        Skip
-      </button>
     </div>
   );
 }

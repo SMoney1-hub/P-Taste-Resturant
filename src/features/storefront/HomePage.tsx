@@ -146,25 +146,33 @@ export function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="sm:hidden absolute -right-16 top-16 w-[65%] h-[78%] rounded-l-[120px] bg-gradient-to-bl from-[#b9090b] via-[#990707] to-[#6b0303]"
+          className="sm:hidden absolute right-0 top-11 bottom-12 w-[36%] rounded-l-[110px] bg-gradient-to-bl from-[#b9090b] via-[#990707] to-[#6b0303]"
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 sm:pt-10 sm:pb-12">
-          <div className="grid grid-cols-12 gap-4 lg:gap-10 items-center">
+          {/* Eyebrow pill above row on mobile for clean full width, inline inside left column on desktop */}
+          <div className="sm:hidden mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100/90 text-[#b9090b] text-[11px] font-bold">
+              <Utensils className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{slide.pill}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 sm:grid sm:grid-cols-12 sm:gap-6 lg:gap-10">
             {/* Left Copy */}
-            <div className="col-span-7 sm:col-span-6 lg:col-span-6 z-10">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100/90 text-[#b9090b] text-[11px] sm:text-xs font-bold mb-3 sm:mb-4">
+            <div className="min-w-0 flex-1 sm:col-span-6 lg:col-span-6 z-10 pr-1 sm:pr-0">
+              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100/90 text-[#b9090b] text-xs font-bold mb-4">
                 <Utensils className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="truncate">{slide.pill}</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-[28px] sm:text-5xl lg:text-[54px] leading-[1.06] tracking-tight text-slate-900">
+              <h1 className="font-display font-extrabold text-[27px] min-[400px]:text-[30px] sm:text-5xl lg:text-[54px] leading-[1.06] tracking-tight text-slate-900">
                 <span className="block">{slide.titleLine1}</span>
                 <span className="block text-[#b9090b]">{slide.titleLine2}</span>
                 <span className="block text-[#b9090b]">{slide.titleLine3}</span>
               </h1>
 
-              <p className="mt-3 sm:mt-4 text-xs sm:text-base text-slate-700 leading-relaxed max-w-md font-medium">
+              <p className="mt-3 sm:mt-4 text-[12.5px] sm:text-base text-slate-700 leading-relaxed max-w-[195px] sm:max-w-md font-medium">
                 {slide.subtitle}
               </p>
 
@@ -180,7 +188,7 @@ export function HomePage() {
             </div>
 
             {/* Right Plate Image */}
-            <div className="col-span-5 sm:col-span-6 lg:col-span-6 relative flex justify-end items-center">
+            <div className="shrink-0 sm:col-span-6 lg:col-span-6 relative flex justify-end items-center z-10">
               {/* Accent burst lines */}
               <svg
                 className="hidden sm:block absolute -top-2 left-6 lg:left-16 w-12 h-12 text-[#b9090b]"
@@ -193,7 +201,7 @@ export function HomePage() {
                 <rect x="12" y="4" width="18" height="5" rx="2.5" transform="rotate(-64 12 4)" />
               </svg>
 
-              <div className="w-[175px] h-[175px] sm:w-[300px] sm:h-[300px] lg:w-[390px] lg:h-[390px] rounded-full border-[6px] sm:border-[10px] border-white/95 shadow-2xl overflow-hidden bg-slate-100 shrink-0">
+              <div className="w-[140px] h-[140px] min-[390px]:w-[152px] min-[390px]:h-[152px] min-[420px]:w-[164px] min-[420px]:h-[164px] sm:w-[290px] sm:h-[290px] lg:w-[390px] lg:h-[390px] rounded-full border-[5px] sm:border-[10px] border-white/95 shadow-2xl overflow-hidden bg-slate-100 shrink-0">
                 <SafeImage
                   src={slide.image}
                   alt={slide.alt}
